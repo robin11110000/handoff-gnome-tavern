@@ -4,6 +4,8 @@ Handoff records who accepted custody of shared equipment. A campus media club ca
 
 ## Try it
 
+Open the [Handoff web app](https://handoff-gnome-tavern.vercel.app/#app) to look up equipment on Onyx. Connect Adena on Onyx (`onyx-1`) to register an item or sign a handoff. Public records are also available in [gnoweb](https://onyx.testnets.gno.land/r/g1jdktzwfx2v3ldtrvszvsedsnyv6eadwlkjpg6u/handoff/v1).
+
 1. Register a camera kit from its first custodian's wallet.
 2. From that wallet, propose custody to the receiving wallet.
 3. Open the public item page. It still shows the original custodian while the proposal is pending.
@@ -46,3 +48,9 @@ bash stage-realm.sh YOUR_GNO_ADDRESS
 The script prints the staged directory and module path. Deploy that directory with the matching package path as described in the [official deployment guide](https://docs.gno.land/builders/getting-started/#deploy-to-a-shared-network). Testnet is Onyx, chain ID `onyx-1`. The competition's mainnet target is `gnoland-1`. Check the package approval status and confirm the gnoweb page opens before sharing the URL. Paths can be permanent after deployment.
 
 The status and history are public once deployed. Keep production credentials and private keys in the wallet or local key store.
+
+## Web app source
+
+`site/index.html`, `site/styles.css`, and `site/app.mjs` are the browser frontend. `site/api/items.mjs` reads the public views of the Onyx realm over JSON-RPC. The Gno realm in `handoff.gno` stores custody and enforces who can change it. Adena prompts the user to sign write actions on their own device.
+
+Run `vercel dev` from `site/` to serve the frontend and the read API locally using the Vercel CLI. The app points to the published Onyx realm.

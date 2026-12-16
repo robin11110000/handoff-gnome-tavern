@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow the custody of shared equipment with wallet-signed handoffs on Gno.land.">
+  <meta name="theme-color" content="#f8f5ec">
+  <title>Handoff · Custody receipts for shared gear</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header shell">
+    <a href="/" class="brand" aria-label="Handoff home"><span class="mark" aria-hidden="true">⇄</span> Handoff</a>
+    <nav aria-label="Main navigation">
+      <a href="#app">App</a>
+      <a href="#demo">Demo</a>
+      <a href="https://github.com/robin11110000/handoff-gnome-tavern">Source <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="network"><span aria-hidden="true"></span> Live on Onyx testnet</p>
+        <h1 id="hero-title">Know who<br class="desktop-break"> has the kit.</h1>
+        <p class="intro">Give each piece of shared equipment one public custody record. A handoff is complete when the recipient signs for it.</p>
+        <div class="actions">
+          <a class="button primary" href="#app">Use Handoff <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#demo">Watch the demo <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="receipt-backdrop">
+        <figure class="receipt" aria-label="Example custody receipt for a camera kit">
+          <figcaption class="receipt-meta"><span>Custody receipt</span><span>Example</span></figcaption>
+          <div class="gear">
+            <div class="gear-mark" aria-hidden="true"><span></span></div>
+            <div><p class="asset-id">KIT / 01</p><h2>Camera Kit 01</h2></div>
+          </div>
+          <dl class="custodian"><dt>Current custodian</dt><dd>Field Team</dd></dl>
+          <p class="timeline-title">Handoff history</p>
+          <ol class="timeline">
+            <li><span class="check" aria-hidden="true">✓</span><div><strong>Proposal 02 accepted</strong><span>Media Desk → Field Team</span></div></li>
+            <li><span class="decline" aria-hidden="true">×</span><div><strong>Proposal 01 declined</strong><span>Custody stayed with Media Desk</span></div></li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <section class="app shell" id="app" aria-labelledby="app-title">
+      <div class="app-heading">
+        <div><h2 id="app-title">Equipment register</h2><p>Read any item on Onyx. Connect Adena to record a handoff.</p></div>
+        <button type="button" id="connect" class="button primary">Connect Adena</button>
+      </div>
+      <p id="wallet-status" class="status" role="status"></p>
+      <p id="tx-status" class="status" role="status"></p>
+      <div class="app-grid">
+        <div class="app-panel">
+          <form id="lookup">
+            <label for="lookup-id">Find an item by ID</label>
+            <div class="field-row">
+              <input id="lookup-id" name="id" placeholder="camera-kit-01" autocomplete="off" spellcheck="false" minlength="3" maxlength="32" required>
+              <button type="submit" class="button secondary">Find item</button>
+            </div>
+          </form>
+          <div class="section-label"><h3>Recently registered</h3><button type="button" id="refresh" class="text-button">Refresh</button></div>
+          <p id="items-status" class="status" role="status">Loading Onyx records…</p>
+          <ul id="items" class="items"></ul>
+          <details class="register">
+            <summary>Register equipment</summary>
+            <form id="register">
+              <label>Item ID <input name="id" autocomplete="off" minlength="3" maxlength="32" required></label>
+              <label>Equipment name <input name="title" maxlength="48" required></label>
+              <button type="submit" class="button primary" data-sign>Register on Onyx</button>
+            </form>
+          </details>
+        </div>
+        <div class="app-panel item-panel">
+          <p id="record-status" class="status" role="status">Choose an item or search for its ID.</p>
+          <div id="record" hidden>
+            <h3 id="item-title"></h3>
+            <a id="realm-item" class="record-link">View record on gnoweb ↗</a>
+            <dl id="item-custodian" class="custodian"><dt>Current custodian</dt><dd></dd></dl>
+            <p id="item-pending"></p>
+            <div id="item-actions" class="item-actions"></div>
+            <h4>Custody history</h4>
+            <ol id="item-history" class="items"></ol>
+            <div id="history-pages" class="section-label"></div>
+          </div>
+        </div>
+      </div>
+      <p class="app-footer"><a href="https://onyx.testnets.gno.land/r/g1jdktzwfx2v3ldtrvszvsedsnyv6eadwlkjpg6u/handoff/v1">Open the live realm in gnoweb ↗</a></p>
+      <noscript><p>Open the live realm to browse equipment and sign using gnoweb.</p></noscript>
+    </section>
+
+    <section class="workflow shell" aria-label="How handoffs work">
+      <article><h2>Register</h2><p>Create an item and share its public record.</p></article>
+      <article><h2>Propose</h2><p>Offer custody to a specific wallet.</p></article>
+      <article><h2>Accept</h2><p>The named recipient signs. The record updates.</p></article>
+    </section>
+
+    <section class="demo" id="demo" aria-labelledby="demo-title">
+      <div class="demo-inner shell">
+        <div class="demo-copy">
+          <h2 id="demo-title">See a handoff through.</h2>
+          <p>Watch a wrong-wallet rejection, a declined offer, and a completed transfer on a local Gno chain.</p>
+          <a href="/handoff-demo.mp4">Open the demo video <span aria-hidden="true">↗</span></a>
+        </div>
+        <video controls playsinline preload="metadata" poster="/demo-poster.jpg" aria-label="56-second Handoff walkthrough" aria-describedby="demo-summary">
+          <source src="/handoff-demo.mp4" type="video/mp4">
+          <a href="/handoff-demo.mp4">Download the Handoff demo video</a>
+        </video>
+        <details id="demo-summary">
+          <summary>Read the video walkthrough</summary>
+          <p>A media team registers Camera Kit 01. The holder proposes a handoff. Another wallet tries to accept and is refused because the proposal names a different recipient. The recipient declines, and the original holder keeps custody. The holder makes a new proposal. The recipient accepts that proposal, and the same public item page now shows the recipient as custodian along with both outcomes.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">⇄</span> Handoff</a>
+    <a href="https://github.com/robin11110000/handoff-gnome-tavern#try-it">Read the project README <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

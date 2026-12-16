@@ -6,6 +6,8 @@ Handoff records who accepted custody of shared equipment. A campus media club ca
 
 Open the [Handoff web app](https://handoff-gnome-tavern.vercel.app/#app) to look up equipment on Onyx. Connect Adena on Onyx (`onyx-1`) to register an item or sign a handoff. Public records are also available in [gnoweb](https://onyx.testnets.gno.land/r/g1jdktzwfx2v3ldtrvszvsedsnyv6eadwlkjpg6u/handoff/v1).
 
+[View Media Club Camera Kit 01](https://handoff-gnome-tavern.vercel.app/?item=camera-kit-01#app) to see a real Onyx example. Proposal 1 was declined and custody stayed with the camera desk. Proposal 2 was accepted at block `1891250`, moving recorded custody to the recipient. Anyone can read both outcomes without a wallet.
+
 1. Register a camera kit from its first custodian's wallet.
 2. From that wallet, propose custody to the receiving wallet.
 3. Open the public item page. It still shows the original custodian while the proposal is pending.
